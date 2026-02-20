@@ -2,6 +2,9 @@
 
 Night Visit: Golden Tower is a 3-minute mobile-friendly web game where you guard a timid boy through a dark, twisting mountain road, survive sudden graves and wild-cat shrieks, and sprint to the glowing summit.
 
+## Play Now
+- [Launch the game](https://asd0936.github.io/night-tower-web/)
+
 ## Core Features
 - Single-road, high-pressure run designed for ~3 minutes per session.
 - One main resource: `Courage`.
@@ -35,21 +38,6 @@ Keyboard fallback:
 ## Leaderboard Note
 The game remains playable even if leaderboard connectivity is unstable in some regions.  
 If the API is reachable, run results are uploaded automatically after finishing.
-
-## Play
-- Local: open `index.html` in a browser.
-- Public (GitHub Pages): `https://<github-username>.github.io/night-tower-web/`
-
-## Deploy to GitHub Pages
-1. Create a new public repository: `night-tower-web`.
-2. Push this web-only project as the repository root.
-3. Open `Settings` -> `Pages`.
-4. Under **Build and deployment**:
-   - Source: `Deploy from a branch`
-   - Branch: `main`
-   - Folder: `/ (root)`
-5. Wait for deployment and open:
-   - `https://<github-username>.github.io/night-tower-web/`
 
 ## Install to Home Screen
 - iOS Safari: Share -> `Add to Home Screen`
