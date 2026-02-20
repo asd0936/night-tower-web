@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1115" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Night Visit: Golden Tower" />
+  <title id="pageTitle">Night Visit: Golden Tower</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="hud top-hud">
+      <div class="title-wrap">
+        <div class="title-row">
+          <h1 id="appTitleText">Night Visit: Golden Tower</h1>
+          <button id="leaderboardBtn" class="mini-btn" aria-label="Leaderboard">Leaderboard</button>
+        </div>
+        <p id="appSubtitleText">3-Minute Courage Sprint</p>
+        <div class="identity-row">
+          <span id="labelPlayerText">Name</span>
+          <strong id="playerNameText">--</strong>
+          <button id="renameBtn" class="mini-btn" aria-label="Rename profile">Rename</button>
+        </div>
+      </div>
+      <div class="time-wrap">
+        <div class="metric"><span id="labelCurrentText">Now</span> <strong id="timeText">00:00.0</strong></div>
+        <div class="metric"><span id="labelBestText">Best</span> <strong id="bestText">--:--.-</strong></div>
+        <div class="audio-row">
+          <button id="btnMusicToggle" class="mini-btn" aria-label="Music toggle">Music On</button>
+          <input id="musicVolume" type="range" min="0" max="100" value="70" aria-label="Music volume" />
+        </div>
+      </div>
+    </section>
+
+    <section class="hud action-hud">
+      <div class="action-grid top-actions">
+        <button id="startBtn" class="action-btn primary">Start</button>
+        <button id="restartBtn" class="action-btn">Retry</button>
+        <button id="endBtn" class="action-btn danger">End</button>
+        <button id="helpBtn" class="mini-btn" aria-label="How to play">How to Play</button>
+        <button id="subtitleToggleBtn" class="mini-btn" aria-label="Subtitle toggle">Subtitles On</button>
+        <button id="langToggleBtn" class="mini-btn" aria-label="Language switch">中文</button>
+      </div>
+    </section>
+
+    <section class="hud bars-hud">
+      <div class="bar-head-row">
+        <span id="labelCourageText">Courage</span>
+        <strong id="courageText">100</strong>
+      </div>
+      <progress id="courageBar" max="100" value="100"></progress>
+      <div class="status-row">
+        <span><span id="labelProgressText">Progress</span> <strong id="progressText">0%</strong></span>
+        <span><span id="labelSpeedText">Speed</span> <strong id="speedText">Cruise</strong></span>
+      </div>
+      <p id="hintText" class="hint">Use Cover Eyes for graves, Soothe for wild cats. Hold courage and reach the tower.</p>
+    </section>
+
+    <section id="helpPanel" class="hud help-panel hidden" aria-live="polite">
+      <div class="help-head">
+        <strong id="helpTitleText">How to Play</strong>
+        <button id="helpCloseBtn" class="mini-btn" aria-label="Close help">Close</button>
+      </div>
+      <p id="helpLine1">1. Goal: Hold courage for 3 minutes and reach the Golden Tower.</p>
+      <p id="helpLine2">2. Controls: Hold left/right to dodge. Hold boost to sprint.</p>
+      <p id="helpLine3">3. Skills: Cover Eyes for graves, Soothe for wild cats. Dodge during cooldown.</p>
+      <p id="helpLine4">4. Score: Faster summit time ranks higher. Reaching the top refills courage.</p>
+    </section>
+
+    <section id="leaderboardPanel" class="hud leaderboard-panel hidden" aria-live="polite">
+      <div class="leader-head">
+        <strong id="leaderTitleText">Global Leaderboard</strong>
+        <button id="leaderCloseBtn" class="mini-btn" aria-label="Close leaderboard">Close</button>
+      </div>
+      <div class="leader-actions">
+        <button id="leaderScopeAllBtn" class="mini-btn active">All-Time</button>
+        <button id="leaderScopeDailyBtn" class="mini-btn">Daily</button>
+        <button id="leaderRefreshBtn" class="mini-btn">Refresh</button>
+      </div>
+      <p id="leaderMetaText" class="leader-meta">Loading...</p>
+      <ol id="leaderList" class="leader-list"></ol>
+    </section>
+
+    <section class="stage-wrap">
+      <div id="statusTicker" class="status-ticker">Steady your breath. Eyes ahead.</div>
+      <canvas id="stage" width="540" height="960"></canvas>
+    </section>
+
+    <section class="hud controls-hud">
+      <div class="move-grid">
+        <button class="control control-move" id="btnLeft" aria-label="Move left">Left</button>
+        <button class="control control-boost" id="btnBoost" aria-label="Boost"><span id="btnBoostText">Boost</span>
+          <small id="boostState">Hold</small>
+        </button>
+        <button class="control control-move" id="btnRight" aria-label="Move right">Right</button>
+      </div>
+
+      <div class="skill-grid">
+        <button class="control control-cover" id="btnCover" aria-label="Cover eyes"><span id="btnCoverText">Cover Eyes</span>
+          <small id="cdCover">Ready</small>
+        </button>
+        <button class="control control-soothe" id="btnSoothe" aria-label="Soothe"><span id="btnSootheText">Soothe</span>
+          <small id="cdSoothe">Ready</small>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <audio id="bgmAudio" src="./bgm_loop.wav" preload="auto" loop></audio>
+  <script src="./game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

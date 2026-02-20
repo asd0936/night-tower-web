@@ -1,0 +1,14 @@
+.DS_Store
+*.log
+*.tmp
+*.temp
+*.zip
+*.tar
+*.gz
+
+# Tooling/cache
+node_modules/
+npm-debug.log*
+
+# Editor/runtime noise
+.vscode/
